@@ -151,6 +151,21 @@ src/fft_analyzer/visualization/
                               Spectra, spectrograms, 2-D FFT heatmaps,
                               condition plots, FFT/filter animations
                               (Week 12)
+src/advds/trees/              Segment tree (iterative, lazy add/assign
+                              with sum/min/max), Fenwick + range Fenwick,
+                              persistent segment tree, Merkle persistent
+                              array (Week 13)
+src/advds/succinct/           Packed bit vector, O(1) rank/select
+                              directory, balanced and Huffman wavelet
+                              trees (Week 13)
+src/advds/cache_oblivious/    LRU cache simulator, recursive transpose /
+                              matmul with address traces, BFS / in-order /
+                              van Emde Boas search-tree layouts (Week 13)
+src/advds/applications/       Range-query engine with time travel, tiny
+                              Git on Merkle trees, DNA index (wavelet tree
+                              + FM-index) (Week 13)
+src/advds/visualization.py    Lazy segment tree, persistent node-sharing
+                              and commit-graph drawings (Week 13)
 src/utils/benchmark.py        Reusable benchmarking framework
 src/utils/graph_generator.py  Seeded random graph generators (Week 4)
 src/utils/timer.py            Call/recursion-depth counter, timing, and
@@ -175,8 +190,8 @@ src/utils/visualization.py    networkx traversal-order drawings (Week 4),
                               TSP tour drawings (Week 9)
 tests/                        Pytest test suite
 benchmarks/                   Benchmark runners + raw results (CSV, PNG)
-analysis/                     Weekly technical reports (Weeks 2-12)
-examples/                     Runnable demos (week2_demo.py .. week12_demo.py)
+analysis/                     Weekly technical reports (Weeks 2-13)
+examples/                     Runnable demos (week2_demo.py .. week13_demo.py)
 examples/flow_inputs/         Sample inputs for the flow CLI (DIMACS,
                               edge list, matching, image, schedules)
 examples/string_inputs/       Sample FASTA genome for the DNA search demo
@@ -379,6 +394,30 @@ spectral gating, period detection. Writes `fft_performance.png`,
 `time_series_analysis.png`, `fft_stages.gif`, `filter_animation.gif`,
 and `fft_comparison_table.csv` to `benchmarks/results/`.
 
+Week 13 (advanced data structures: range-query trees, persistence,
+succinct structures, cache-oblivious algorithms):
+
+```bash
+python benchmarks/week13_advds_benchmark.py          # ~1 min
+python benchmarks/week13_advds_benchmark.py --quick  # ~20 s
+```
+
+Times build, point update, range sum and range add for a list, a
+prefix-sum array, segment, lazy segment, Fenwick, range-Fenwick and
+persistent trees up to n = 2^17; persistent nodes per update, growth
+over 2,000 versions and old-version query cost; tracemalloc memory;
+rank/select vs a linear scan up to 2^24 bits and directory overhead;
+balanced and Huffman wavelet-tree size against H0 for DNA, English and
+Zipf text; simulated cache misses for naive vs recursive transpose and
+matmul across n and block size, numpy transpose wall time, and blocks
+per search for BFS / in-order / vEB layouts; VCS storage sharing and
+Merkle-diff cost; DNA index memory and query times. Every answer is
+checked against a list or brute force. Writes `advds_trees.png`,
+`advds_persistence.png`, `advds_succinct.png`,
+`advds_cache_oblivious.png`, `advds_applications.png`,
+`advds_memory_footprint.png`, `advds_examples.png`, and
+`advds_comparison_table.csv` to `benchmarks/results/`.
+
 ## Flow Solver CLI
 
 ```bash
@@ -410,6 +449,7 @@ python examples/week9_demo.py   # certified ratios, LP rounding, Christofides, M
 python examples/week10_demo.py  # max-flow solvers, min cut, matching, segmentation
 python examples/week11_demo.py  # KMP, Rabin-Karp, suffix array/tree, search engine
 python examples/week12_demo.py  # FFT, audio clean-up, image compression, stability
+python examples/week13_demo.py  # range trees, persistence, rank/select, vEB, tiny Git
 ```
 
 ## Current Progress
@@ -460,6 +500,11 @@ python examples/week12_demo.py  # FFT, audio clean-up, image compression, stabil
       conditioning and cancellation tools, FFT filters and spectral
       analysis, DCT image compression, WAV audio processing,
       time-series analytics, animations, benchmarks and report
+- [x] Week 13: Advanced data structures — segment trees (lazy
+      propagation), Fenwick trees, persistent segment tree, rank/select
+      bit vectors, wavelet trees, cache-oblivious transpose/matmul and
+      vEB layout, time-travel range queries, tiny Git, DNA FM-index;
+      benchmarks and technical report
 
 ## Author
 
