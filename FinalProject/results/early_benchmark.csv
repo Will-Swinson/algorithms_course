@@ -1,0 +1,47 @@
+experiment,dataset,method,parameter,value,value2,value3,note
+index,lambda,checkpoint,48502,0.0176765,3.87524,1.3751,"value=build s, value2=bytes/base, value3=bwt+occ bytes/base"
+index,lambda,dense,48502,0.0145243,27.5012,25.001,"value=build s, value2=bytes/base, value3=bwt+occ bytes/base"
+index,synthetic 1 Mb,checkpoint,1000000,0.6656,3.87504,1.37502,"value=build s, value2=bytes/base, value3=bwt+occ bytes/base"
+index,synthetic 1 Mb,dense,1000000,0.552713,27.5001,25,"value=build s, value2=bytes/base, value3=bwt+occ bytes/base"
+index,E. coli,checkpoint,4641652,10.4692,3.875,1.375,"value=build s, value2=bytes/base, value3=bwt+occ bytes/base"
+accuracy,lambda,FM-index seeds,0,1,1,6817.78,sub=0.0 indel=0.0; value=precision value2=recall value3=reads/s; dp/read=0.00
+accuracy,lambda,hash seeds,0,1,1,54525.1,sub=0.0 indel=0.0; value=precision value2=recall value3=reads/s; dp/read=0.00
+accuracy,lambda,FM-index seeds,0.01,1,1,6439.19,sub=0.01 indel=0.0; value=precision value2=recall value3=reads/s; dp/read=0.02
+accuracy,lambda,hash seeds,0.01,1,1,34439,sub=0.01 indel=0.0; value=precision value2=recall value3=reads/s; dp/read=0.02
+accuracy,lambda,FM-index seeds,0.022,1,0.999,3205.93,sub=0.02 indel=0.001; value=precision value2=recall value3=reads/s; dp/read=0.29
+accuracy,lambda,hash seeds,0.022,1,0.999,5370.95,sub=0.02 indel=0.001; value=precision value2=recall value3=reads/s; dp/read=0.29
+accuracy,lambda,FM-index seeds,0.034,1,0.985,2333.29,sub=0.03 indel=0.002; value=precision value2=recall value3=reads/s; dp/read=0.54
+accuracy,lambda,hash seeds,0.034,1,0.985,3083.34,sub=0.03 indel=0.002; value=precision value2=recall value3=reads/s; dp/read=0.54
+accuracy,lambda,FM-index seeds,0.056,1,0.933,1718.76,sub=0.05 indel=0.003; value=precision value2=recall value3=reads/s; dp/read=0.80
+accuracy,lambda,hash seeds,0.056,1,0.933,1919.17,sub=0.05 indel=0.003; value=precision value2=recall value3=reads/s; dp/read=0.80
+accuracy,lambda,FM-index seeds,0.088,1,0.728,1966.32,sub=0.08 indel=0.004; value=precision value2=recall value3=reads/s; dp/read=0.72
+accuracy,lambda,hash seeds,0.088,1,0.728,2316.23,sub=0.08 indel=0.004; value=precision value2=recall value3=reads/s; dp/read=0.72
+baseline,lambda,FM-index mapper,100,4696.44,1,1,value=reads/s value2=precision value3=agreement
+baseline,lambda,brute-force Hamming,100,214.529,1,1,value=reads/s value2=precision value3=agreement
+repeats,repeats_div0.0,overall,0,0.894,0.894,0.12,value=precision value2=recall value3=fraction MAPQ 0
+mapq_curve,repeats_div0.0,div 0.0,0,1,0.106,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,1,0.88,0.00113636,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,10,0.879,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,20,0.878,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,30,0.877,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,40,0.873,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,50,0.87,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.0,div 0.0,60,0.87,0,,"value=fraction kept, value2=error rate"
+repeats,repeats_div0.01,overall,0.01,0.967968,0.967,0.041041,value=precision value2=recall value3=fraction MAPQ 0
+mapq_curve,repeats_div0.01,div 0.01,0,0.999,0.032032,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,1,0.958,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,10,0.958,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,20,0.916,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,30,0.892,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,40,0.885,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,50,0.884,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.01,div 0.01,60,0.882,0,,"value=fraction kept, value2=error rate"
+repeats,repeats_div0.03,overall,0.03,0.999,0.999,0.002,value=precision value2=recall value3=fraction MAPQ 0
+mapq_curve,repeats_div0.03,div 0.03,0,1,0.001,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,1,0.998,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,10,0.998,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,20,0.992,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,30,0.977,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,40,0.951,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,50,0.935,0,,"value=fraction kept, value2=error rate"
+mapq_curve,repeats_div0.03,div 0.03,60,0.919,0,,"value=fraction kept, value2=error rate"
