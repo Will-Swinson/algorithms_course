@@ -31,3 +31,10 @@ Thumbs.db
 
 # ...but keep benchmark results for submission
 !benchmarks/results/*.csv
+
+# Final project: keep result tables, skip large downloads and generated indexes
+!FinalProject/results/*.csv
+FinalProject/data/ecoli_k12_mg1655.fasta
+FinalProject/results/*.npz
+FinalProject/results/*.fq
+FinalProject/results/*.sam
