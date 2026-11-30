@@ -195,6 +195,9 @@ examples/                     Runnable demos (week2_demo.py .. week13_demo.py)
 examples/flow_inputs/         Sample inputs for the flow CLI (DIMACS,
                               edge list, matching, image, schedules)
 examples/string_inputs/       Sample FASTA genome for the DNA search demo
+FinalProject/                 Capstone: readmapper short-read DNA mapper
+                              (proposal, prototype, experiment notebook;
+                              see FinalProject/README.md)
 docs/performance_analysis.md  Week 1 performance report with charts
 docs/images/                  Week 1 benchmark visualizations
 ```
@@ -418,6 +421,22 @@ checked against a list or brute force. Writes `advds_trees.png`,
 `advds_memory_footprint.png`, `advds_examples.png`, and
 `advds_comparison_table.csv` to `benchmarks/results/`.
 
+## Final Project
+
+`FinalProject/` holds the capstone, **readmapper**: a seed-and-extend
+short-read DNA mapper. It combines an FM-index, built from a suffix
+array and the BWT, with diagonal seed clustering and banded
+semi-global dynamic programming, and reports MAPQ. It is organized
+with its own `src/`, `data/`, `docs/`, `analysis/`, `tests/` and
+`results/`.
+
+```bash
+cd FinalProject && export PYTHONPATH=src
+python -m readmapper bench                 # early benchmark
+python -m pytest tests                     # prototype tests
+open docs/proposal.pdf                     # project proposal
+```
+
 ## Flow Solver CLI
 
 ```bash
@@ -505,6 +524,10 @@ python examples/week13_demo.py  # range trees, persistence, rank/select, vEB, ti
       bit vectors, wavelet trees, cache-oblivious transpose/matmul and
       vEB layout, time-travel range queries, tiny Git, DNA FM-index;
       benchmarks and technical report
+- [x] Week 14: Final project launch — readmapper proposal (11 pages,
+      25 references), FM-index seed-and-extend prototype with SAM
+      output and tests, executed experimental-plan notebook, early
+      benchmark on phage λ and E. coli
 
 ## Author
 
