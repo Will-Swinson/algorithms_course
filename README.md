@@ -196,8 +196,8 @@ examples/flow_inputs/         Sample inputs for the flow CLI (DIMACS,
                               edge list, matching, image, schedules)
 examples/string_inputs/       Sample FASTA genome for the DNA search demo
 FinalProject/                 Capstone: readmapper short-read DNA mapper
-                              (proposal, prototype, experiment notebook;
-                              see FinalProject/README.md)
+                              (implementation, experiments X1-X6, draft
+                              report and slides; see FinalProject/README.md)
 docs/performance_analysis.md  Week 1 performance report with charts
 docs/images/                  Week 1 benchmark visualizations
 ```
@@ -427,14 +427,15 @@ checked against a list or brute force. Writes `advds_trees.png`,
 short-read DNA mapper. It combines an FM-index, built from a suffix
 array and the BWT, with diagonal seed clustering and banded
 semi-global dynamic programming, and reports MAPQ. It is organized
-with its own `src/`, `data/`, `docs/`, `analysis/`, `tests/` and
-`results/`.
+with its own `src/`, `configs/`, `data/`, `docs/`, `analysis/`,
+`slides/`, `tests/` and `results/`.
 
 ```bash
-cd FinalProject && export PYTHONPATH=src
-python -m readmapper bench                 # early benchmark
-python -m pytest tests                     # prototype tests
-open docs/proposal.pdf                     # project proposal
+cd FinalProject
+python src/main.py -v experiments          # experiments X1-X6 (~9 min)
+python -m pytest -v                        # 316 tests
+open docs/final_report_draft.pdf           # draft final report
+open slides/draft_presentation.pptx        # draft presentation
 ```
 
 ## Flow Solver CLI
@@ -528,6 +529,12 @@ python examples/week13_demo.py  # range trees, persistence, rank/select, vEB, ti
       25 references), FM-index seed-and-extend prototype with SAM
       output and tests, executed experimental-plan notebook, early
       benchmark on phage λ and E. coli
+- [x] Week 15: Final project implementation — readmapper with
+      wavelet/checkpoint occ, 2-bit reference, SMEM seeding, affine
+      banded DP, calibrated MAPQ, multiprocess mapping, minimizer +
+      MinHash prefilter; YAML config, 316 tests, experiments X1-X6
+      (11 charts, tables), executed notebook, 15-page draft report and
+      12-slide draft presentation
 
 ## Author
 
