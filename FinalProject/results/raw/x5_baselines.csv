@@ -1,0 +1,16 @@
+method,dataset,trial,seed,bytes_per_base,reads_per_s,recall,build_s
+FM-index,lambda,0,1,1.90664,3302.81,0.998,
+k-mer hash,lambda,0,1,216.568,5889.6,0.998,0.00821004
+brute force,lambda,0,1,1,206.739,1,
+FM-index,synth_1mb,0,1,1.9063,2830.34,1,
+k-mer hash,synth_1mb,0,1,207.755,5317.39,1,0.425746
+FM-index,lambda,1,2,1.90664,3075.27,0.998,
+k-mer hash,lambda,1,2,216.568,5246.3,0.998,0.0076685
+brute force,lambda,1,2,1,173.941,1,
+FM-index,synth_1mb,1,2,1.9063,2971.43,0.999,
+k-mer hash,synth_1mb,1,2,207.755,5342.42,0.999,0.44846
+FM-index,lambda,2,3,1.90664,3054.41,0.999,
+k-mer hash,lambda,2,3,216.568,5094.74,0.999,0.00830812
+brute force,lambda,2,3,1,171.403,1,
+FM-index,synth_1mb,2,3,1.9063,2784.39,0.999,
+k-mer hash,synth_1mb,2,3,207.755,5074.67,0.999,0.551848

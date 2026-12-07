@@ -1,0 +1,6 @@
+method,dataset,bytes_per_base,bytes_per_base_std,reads_per_s,reads_per_s_std,recall,recall_std,n
+FM-index,lambda,1.90664,0,3144.16,137.788,0.998333,0.00057735,3
+k-mer hash,lambda,216.568,0,5410.21,422.022,0.998333,0.00057735,3
+brute force,lambda,1,0,184.027,19.7098,1,0,3
+FM-index,synth_1mb,1.9063,0,2862.05,97.4732,0.999333,0.00057735,3
+k-mer hash,synth_1mb,207.755,0,5244.83,147.887,0.999333,0.00057735,3

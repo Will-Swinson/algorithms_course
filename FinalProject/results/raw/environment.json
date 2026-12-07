@@ -1,0 +1,26 @@
+{
+  "declared": {
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "memory_gb": 18,
+    "os": "macOS 27.2",
+    "python": "3.13",
+    "notes": "single-threaded except X5 parallel; laptop on mains power"
+  },
+  "detected": {
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "memory_gb": 18.0,
+    "os": "Darwin 27.2.0",
+    "python": "3.13.5",
+    "numpy": "2.5.2"
+  },
+  "config": "configs/experiments.yaml",
+  "quick": false,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "started": "2026-12-06 15:32:39"
+}

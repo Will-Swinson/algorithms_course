@@ -1,0 +1,17 @@
+model,bin,reads,wrong,nominal_q,empirical_q
+before,delta=0,834,658,0,1.03131
+before,delta=1,362,15,10,13.6957
+before,delta=2,277,0,20,27.4507
+before,delta=3,181,1,30,20.8398
+before,delta=4,175,0,40,25.4654
+before,delta=5,124,0,50,23.9794
+before,delta=6,1580,0,60,34.9996
+before,unique,20436,0,60,46.1145
+after,delta=0,834,658,0,1.03131
+after,delta=1,362,15,6,13.6957
+after,delta=2,277,0,11,27.4507
+after,delta=3,181,1,17,20.8398
+after,delta=4,175,0,22,25.4654
+after,delta=5,124,0,28,23.9794
+after,delta=6,1580,0,33,34.9996
+after,unique,20436,0,43,46.1145
