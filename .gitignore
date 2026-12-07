@@ -34,6 +34,19 @@ Thumbs.db
 
 # Final project: keep result tables, skip large downloads and generated indexes
 !FinalProject/results/*.csv
+!FinalProject/results/raw/
+!FinalProject/results/raw/**
+!FinalProject/results/processed/
+!FinalProject/results/processed/**
+!FinalProject/analysis/tables/
+!FinalProject/analysis/tables/**
+FinalProject/results/quick/
+# local document build scripts (not committed)
+FinalProject/slides/build_slides.py
+FinalProject/docs/report_src/
+FinalProject/docs/proposal_src/
+FinalProject/analysis/build_notebook.py
+FinalProject/**/*.idx.npz
 FinalProject/data/ecoli_k12_mg1655.fasta
 FinalProject/results/*.npz
 FinalProject/results/*.fq

@@ -1,0 +1,35 @@
+[project]
+name = "readmapper"
+version = "1.0.0"
+description = "Short-read DNA mapper: FM-index, SMEM seeding, banded affine DP, calibrated MAPQ"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib>=3.8", "nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6.29"]
+dev = ["pytest>=7", "black>=24", "isort>=5.13"]
+
+[project.scripts]
+readmapper = "readmapper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+src_paths = ["src", "tests"]
+known_first_party = ["readmapper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "performance: runtime / memory / scalability checks",
+    "stress: large, worst-case or randomized inputs",
+    "ecoli: needs data/ecoli_k12_mg1655.fasta",
+]

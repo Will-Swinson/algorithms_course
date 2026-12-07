@@ -1,0 +1,23 @@
+# Default mapper configuration: python src/main.py map IDX READS --config configs/mapper.yaml
+# Command-line flags override these values. Field reference: readmapper.algorithms.mapper.MapperConfig
+
+mapper:
+  seed_method: kmer        # kmer | mem | smem
+  k: 20                    # k-mer length (kmer)
+  step: 10                 # spacing between k-mer seeds (kmer)
+  min_seed_len: 19         # minimum exact-match length (mem / smem)
+  max_occ: 50              # seeds with more hits are skipped as repetitive
+  repeat_fallback_occ: 500 # reseed threshold when every seed was repetitive
+  band: 15                 # diagonal band for clustering and banded DP
+  max_candidates: 5        # loci extended per read
+  ungapped_max_mismatches: 3
+  min_score_frac: 0.5
+  aligner: banded          # banded | full
+  scoring: {match: 2, mismatch: -4, gap_open: 4, gap_extend: 2}
+  mapq: {scale: 10.0, cap: 60, unique: 60, repeat_cap: 20}
+
+index:
+  occ: checkpoint          # checkpoint | dense | wavelet
+  occ_rate: 64
+  sa_sample: 32
+  reference: packed        # packed | bytes

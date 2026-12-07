@@ -1,7 +1,11 @@
 numpy>=1.26
+pyyaml>=6.0
 matplotlib>=3.8
 pytest>=7
-# notebook generation / execution (analysis/build_notebook.py)
+# running the analysis notebook
 nbformat>=5.9
 nbclient>=0.10
 ipykernel>=6.29
+# formatting
+black>=24
+isort>=5.13

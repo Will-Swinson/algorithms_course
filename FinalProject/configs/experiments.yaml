@@ -1,0 +1,145 @@
+# Experiment configuration for readmapper (Chapter 14 evaluation).
+#
+#   python src/main.py -v experiments --config configs/experiments.yaml
+#   python src/main.py -v experiments --only X2,X3          # a subset
+#   python src/main.py experiments --quick                  # smoke test (~1 min)
+#
+# Reproducibility: trial t simulates its reads with seeds[t]; synthetic
+# genomes carry their own seed. Every non-timing column of results/raw is
+# identical across reruns of the same config.
+
+seeds: [1, 2, 3]
+trials: 3
+
+# Hardware the published numbers were produced on. The detected machine is
+# written next to every run in results/raw/environment.json.
+hardware:
+  cpu: Apple M3 Pro
+  cores: 12          # 6 performance + 6 efficiency
+  memory_gb: 18
+  os: macOS 27.2
+  python: "3.13"
+  notes: single-threaded except X5 parallel; laptop on mains power
+
+output:
+  raw: results/raw
+  processed: results/processed
+  charts: analysis/charts
+  tables: analysis/tables
+  summary: results/summary.md
+
+# Dataset paths (relative to FinalProject/) or seeded synthetic genomes.
+datasets:
+  lambda:
+    fasta: data/lambda_phage.fasta                  # NC_001416.1, committed
+  ecoli:
+    dataset: ecoli                                  # NC_000913.3, fetched to data/ecoli_k12_mg1655.fasta
+  synth_1mb:
+    synthetic: {length: 1000000, gc: 0.5, seed: 101, name: synth_1mb}
+  synth_10mb:
+    synthetic: {length: 10000000, gc: 0.5, seed: 102, name: synth_10mb}
+
+reads:
+  length: 100
+  indel_share: 0.1    # fraction of errors that are indels (half ins, half del)
+
+experiments:
+  X1:   # index memory vs speed
+    dataset: ecoli
+    queries: 2000     # random 20-mers for count/locate timing
+    reads: 1000
+    error: 0.02
+    configs:
+      - {occ: dense, group: occ}
+      - {occ: checkpoint, occ_rate: 32, group: occ}
+      - {occ: checkpoint, occ_rate: 64, sa_sample: 32, group: occ+sa}
+      - {occ: checkpoint, occ_rate: 128, group: occ}
+      - {occ: checkpoint, occ_rate: 256, group: occ}
+      - {occ: wavelet, group: occ}
+      - {occ: checkpoint, occ_rate: 64, sa_sample: 8, group: sa}
+      - {occ: checkpoint, occ_rate: 64, sa_sample: 16, group: sa}
+      - {occ: checkpoint, occ_rate: 64, sa_sample: 64, group: sa}
+      - {occ: checkpoint, occ_rate: 64, sa_sample: 128, group: sa}
+      - {occ: checkpoint, occ_rate: 64, reference: bytes, group: ref}
+      - {occ: wavelet, sa_sample: 128, group: min, label: "wavelet, SA/128, packed (smallest)"}
+
+  X2:   # seeding sensitivity vs cost
+    dataset: ecoli
+    reads: 250
+    errors: [0.02, 0.04, 0.06, 0.08, 0.10]
+    kmer: {k: [12, 16, 20, 24, 28], step: [2, 5, 10, 20]}
+    mem: {min_len: [12, 15, 19, 25]}
+    smem: {min_len: [12, 15, 19, 25]}
+    max_occ: [10, 200]
+    heatmap_error: 0.06
+    highlight: ["k-mer k=20 s=10", "k-mer k=16 s=5", "k-mer k=12 s=2", "MEM ≥15", "SMEM ≥15", "SMEM ≥19"]
+
+  X3:   # where time goes
+    dataset: ecoli
+    reads: 500
+    errors: [0.0, 0.02, 0.05, 0.08]
+    band_error: 0.05
+    band_indel_share: 0.4
+    bands: [3, 5, 10, 15, 25, 40]
+    ungapped_error: 0.02
+    ungapped_thresholds: [0, 1, 2, 3, 5, 8]
+
+  X4:   # MAPQ calibration
+    length: 1000000
+    genome_seed: 7
+    repeat_fraction: 0.15
+    repeat_length: 300
+    divergences: [0.0, 0.01, 0.02, 0.05]
+    reads: 3000
+    error: 0.02
+
+  X5:   # scaling, parallelism, baselines
+    datasets: [lambda, synth_1mb, ecoli, synth_10mb]
+    queries: 2000
+    reads: 1000
+    error: 0.02
+    parallel_dataset: ecoli
+    parallel_reads: 12000
+    parallel_chunk: 500
+    workers: [1, 2, 4, 8]
+    baselines:
+      datasets: [lambda, synth_1mb]
+      reads: 1000
+      brute_datasets: [lambda]
+      brute_reads: 200
+
+  X6:   # long-read pre-filter
+    dataset: ecoli
+    lengths: [1000, 5000, 10000]
+    errors: [0.05, 0.10, 0.15]
+    reads: 30
+    band: 200
+    max_occ: 50
+    minimizer: {k: 15, w: 10}
+    fm: {k: 15, step: 5}
+    minhash: {k: 12, size: 128, ratio: 0.5, min_jaccard: 0.02, max_screen: 50}
+
+# --quick: tiny sizes for CI / tests (merged over the sections above).
+quick:
+  seeds: [1, 2]
+  trials: 2
+  output:
+    raw: results/quick/raw
+    processed: results/quick/processed
+    charts: results/quick/charts
+    tables: results/quick/tables
+    summary: results/quick/summary.md
+  datasets:
+    small: {synthetic: {length: 60000, seed: 5, name: small}}
+    small2: {synthetic: {length: 120000, seed: 6, name: small2}}
+  experiments:
+    X1: {dataset: small, queries: 100, reads: 60}
+    X2: {dataset: small, reads: 40, errors: [0.02, 0.08], kmer: {k: [16, 20], step: [5, 10]},
+         mem: {min_len: [15]}, smem: {min_len: [15]}, max_occ: [10], heatmap_error: 0.08,
+         highlight: ["k-mer k=20 s=10", "MEM ≥15", "SMEM ≥15"]}
+    X3: {dataset: small, reads: 40, errors: [0.0, 0.05], bands: [5, 15], ungapped_thresholds: [0, 3]}
+    X4: {length: 60000, reads: 150, divergences: [0.0, 0.02]}
+    X5: {datasets: [lambda, small2], queries: 100, reads: 60, parallel_dataset: small,
+         parallel_reads: 200, parallel_chunk: 50, workers: [1, 2],
+         baselines: {datasets: [lambda], reads: 40, brute_datasets: [lambda], brute_reads: 10}}
+    X6: {dataset: small2, lengths: [1000], errors: [0.10], reads: 6}
